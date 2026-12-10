@@ -1,20 +1,23 @@
 import { Mail } from "lucide-react";
-import { profile } from "../data/content";
+import { useContent } from "../data/content";
+import { useT } from "../i18n/ui";
 import { Container } from "./Container";
 import { GithubGlyph, LinkedinGlyph } from "./icons/BrandIcons";
 import { TagPill } from "./TagPill";
 
 export function Contact() {
+  const { profile } = useContent();
+  const t = useT();
+
   return (
     <section id="contact" className="py-16 sm:py-24" style={{ backgroundColor: "var(--color-bg-raised)" }}>
       <Container>
-        <TagPill label="prise de contact" />
+        <TagPill label={t.contact.tag} />
         <h2 className="mt-5 max-w-xl font-mono text-3xl font-bold tracking-tight sm:text-4xl" style={{ color: "var(--color-text)" }}>
-          Ouverte aux stages, collaborations de recherche, et programmes de master en cybersécurité.
+          {t.contact.heading}
         </h2>
         <p className="mt-4 max-w-xl text-base leading-relaxed" style={{ color: "var(--color-text-soft)" }}>
-          Le moyen le plus rapide de contacter {profile.name.split(" ")[0]} est l'e-mail ou LinkedIn. Le code
-          source de chaque dossier ci-dessus est sur GitHub.
+          {t.contact.body(profile.name.split(" ")[0])}
         </p>
 
         <div className="mt-8 flex flex-wrap gap-3">
@@ -34,7 +37,7 @@ export function Contact() {
             style={{ borderColor: "var(--color-border)", color: "var(--color-text)" }}
           >
             <LinkedinGlyph size={16} />
-            LinkedIn
+            {t.contact.linkedin}
           </a>
         </div>
 
@@ -42,12 +45,12 @@ export function Contact() {
           <a href={profile.githubPrimary} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 font-mono text-sm" style={{ color: "var(--color-text)" }}>
             <GithubGlyph size={16} />
             {profile.githubPrimaryLabel}
-            <span className="text-[0.65rem] tracking-wide uppercase" style={{ color: "var(--color-text-soft)" }}>principal</span>
+            <span className="text-[0.65rem] tracking-wide uppercase" style={{ color: "var(--color-text-soft)" }}>{t.contact.primary}</span>
           </a>
           <a href={profile.githubSecondary} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 font-mono text-sm" style={{ color: "var(--color-text-soft)" }}>
             <GithubGlyph size={16} />
             {profile.githubSecondaryLabel}
-            <span className="text-[0.65rem] tracking-wide uppercase">secondaire</span>
+            <span className="text-[0.65rem] tracking-wide uppercase">{t.contact.secondary}</span>
           </a>
         </div>
       </Container>

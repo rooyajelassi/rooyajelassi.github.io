@@ -1,5 +1,6 @@
 import { Award } from "lucide-react";
-import { awards, education, experience, type Entry } from "../data/content";
+import { useContent, type Entry } from "../data/content";
+import { useT } from "../i18n/ui";
 import { Container } from "./Container";
 import { SectionHeading } from "./SectionHeading";
 
@@ -39,25 +40,25 @@ function TimelineBlock({ entries }: { entries: Entry[] }) {
 }
 
 export function History() {
+  const { experience, education, awards } = useContent();
+  const t = useT();
+
   return (
     <section id="history" className="border-b py-16 sm:py-24" style={{ borderColor: "var(--color-border)" }}>
       <Container>
-        <SectionHeading
-          title="parcours"
-          lede="Expérience, formation, et parcours de réussite."
-        />
+        <SectionHeading title={t.history.title} lede={t.history.lede} />
 
         <div className="grid gap-12 md:grid-cols-2">
           <div>
             <h3 className="mb-5 font-mono text-xs font-semibold tracking-[0.16em] uppercase" style={{ color: "var(--color-text-soft)" }}>
-              expérience
+              {t.history.experience}
             </h3>
             <TimelineBlock entries={experience} />
           </div>
 
           <div>
             <h3 className="mb-5 font-mono text-xs font-semibold tracking-[0.16em] uppercase" style={{ color: "var(--color-text-soft)" }}>
-              formation
+              {t.history.education}
             </h3>
             <TimelineBlock entries={education} />
           </div>
@@ -65,7 +66,7 @@ export function History() {
 
         <div className="mt-14">
           <h3 className="mb-5 font-mono text-xs font-semibold tracking-[0.16em] uppercase" style={{ color: "var(--color-text-soft)" }}>
-            distinctions &amp; leadership
+            {t.history.citations}
           </h3>
           <ul className="divide-y" style={{ borderColor: "var(--color-border)" }}>
             {awards.map((a, i) => (

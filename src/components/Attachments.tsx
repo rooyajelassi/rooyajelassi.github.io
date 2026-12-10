@@ -1,13 +1,17 @@
-import { certifications, skills } from "../data/content";
+import { useContent } from "../data/content";
+import { useT } from "../i18n/ui";
 import { Container } from "./Container";
 import { SectionHeading } from "./SectionHeading";
 import { TagPill } from "./TagPill";
 
 export function Attachments() {
+  const { certifications, skills } = useContent();
+  const t = useT();
+
   return (
     <section id="attachments" className="border-b py-16 sm:py-24" style={{ borderColor: "var(--color-border)" }}>
       <Container>
-        <SectionHeading title="pièces jointes" lede="Scans vérifiés et un relevé des compétences enregistrées." />
+        <SectionHeading title={t.attachments.title} lede={t.attachments.lede} />
 
         <div className="grid gap-5 sm:grid-cols-2 md:grid-cols-3">
           {certifications.map((c) =>
@@ -34,7 +38,7 @@ export function Attachments() {
                 style={{ borderColor: "var(--color-border)" }}
               >
                 <p className="font-mono text-xs font-semibold tracking-[0.14em] uppercase" style={{ color: "var(--color-accent-bright)" }}>
-                  en cours
+                  {t.attachments.inProgress}
                 </p>
                 <p className="mt-2 text-sm font-semibold" style={{ color: "var(--color-text)" }}>
                   {c.name}
@@ -49,16 +53,16 @@ export function Attachments() {
 
         <div className="mt-16">
           <h3 className="mb-5 font-mono text-xs font-semibold tracking-[0.16em] uppercase" style={{ color: "var(--color-text-soft)" }}>
-            compétences enregistrées
+            {t.attachments.capabilities}
           </h3>
           <dl className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
-            {Object.entries(skills).map(([category, list]) => (
+            {skills.map(({ category, items }) => (
               <div key={category}>
                 <dt className="mb-2 text-sm font-semibold" style={{ color: "var(--color-text)" }}>
                   {category}
                 </dt>
                 <dd className="flex flex-wrap gap-1.5">
-                  {list.map((s) => (
+                  {items.map((s) => (
                     <TagPill key={s} label={s} size="xs" />
                   ))}
                 </dd>

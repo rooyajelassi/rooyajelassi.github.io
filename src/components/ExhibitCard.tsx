@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Check, ChevronDown, ExternalLink } from "lucide-react";
 import { useState } from "react";
 import type { Project } from "../data/content";
+import { useT } from "../i18n/ui";
 import { ImpactBadge } from "./ImpactBadge";
 import { GithubGlyph } from "./icons/BrandIcons";
 import { TagPill } from "./TagPill";
@@ -17,6 +18,7 @@ const DEMOS: Record<NonNullable<Project["demo"]>, React.ComponentType> = {
 
 export function ExhibitCard({ project }: { project: Project }) {
   const [open, setOpen] = useState(false);
+  const t = useT();
   const Demo = project.demo ? DEMOS[project.demo] : null;
 
   return (
@@ -113,7 +115,7 @@ export function ExhibitCard({ project }: { project: Project }) {
                 style={{ backgroundColor: "var(--color-accent)", color: "#0a0a12" }}
                 aria-expanded={open}
               >
-                {open ? "Masquer la démo" : "Lancer la démo"}
+                {open ? t.exhibitCard.hideDemo : t.exhibitCard.runDemo}
                 <ChevronDown size={14} strokeWidth={2.5} className={`transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
               </button>
             )}

@@ -1,19 +1,22 @@
 import { motion } from "framer-motion";
 import { Download } from "lucide-react";
-import { profile, projects } from "../data/content";
+import { useContent } from "../data/content";
+import { useT } from "../i18n/ui";
 import { Container } from "./Container";
 import { TagPill } from "./TagPill";
 
-const FACTS: [string, string][] = [
-  ["rôle", "étudiante dernière année"],
-  ["domaine", "sécurité offensive"],
-  ["lieu", profile.location.toLowerCase()],
-  ["ctf", "1ère place"],
-  ["htb_cpts", "en cours"],
-  ["dossiers", `${projects.length} livrés`],
-];
-
 function WhoamiPanel() {
+  const { profile, projects } = useContent();
+  const t = useT();
+  const FACTS: [string, string][] = [
+    [t.hero.whoami.role, t.hero.whoami.roleVal],
+    [t.hero.whoami.focus, t.hero.whoami.focusVal],
+    [t.hero.whoami.location, profile.location.toLowerCase()],
+    [t.hero.whoami.ctf, t.hero.whoami.ctfVal],
+    [t.hero.whoami.htbCpts, t.hero.whoami.htbCptsVal],
+    [t.hero.whoami.exhibits, t.hero.whoami.exhibitsVal(projects.length)],
+  ];
+
   return (
     <div
       className="w-80 rounded-lg border font-mono text-xs"
@@ -42,6 +45,9 @@ function WhoamiPanel() {
 }
 
 export function Hero() {
+  const { profile } = useContent();
+  const t = useT();
+
   return (
     <section id="summary" className="grid-texture relative overflow-hidden border-b" style={{ borderColor: "var(--color-border)" }}>
       <Container className="relative z-10 flex flex-col gap-10 pt-12 pb-14 sm:pt-16 sm:pb-20 lg:flex-row lg:items-start lg:justify-between lg:gap-8">
@@ -89,7 +95,7 @@ export function Hero() {
               className="inline-flex items-center gap-2 px-5 py-3 font-mono text-sm font-semibold tracking-[0.04em] transition-transform duration-150 hover:-translate-y-0.5"
               style={{ backgroundColor: "var(--color-accent)", color: "#0a0a12" }}
             >
-              ./voir-dossiers
+              {t.hero.viewExhibits}
             </a>
             <a
               href={profile.cvHref}
@@ -98,15 +104,15 @@ export function Hero() {
               style={{ borderColor: "var(--color-border)", color: "var(--color-text)" }}
             >
               <Download size={15} strokeWidth={2.25} />
-              Télécharger le CV
+              {t.hero.downloadCv}
             </a>
             <a
-              href={profile.cvHrefEn}
+              href={profile.cvHrefOther}
               download
               className="inline-flex items-center gap-1.5 px-2 py-2.5 font-mono text-xs tracking-[0.04em] underline decoration-dashed underline-offset-4 transition-colors duration-150 hover:text-[var(--color-accent-bright)]"
               style={{ color: "var(--color-text-soft)" }}
             >
-              CV (English)
+              {t.hero.cvOtherLang}
             </a>
           </motion.div>
         </div>

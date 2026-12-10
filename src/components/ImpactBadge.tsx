@@ -1,24 +1,27 @@
 import type { Impact } from "../data/content";
-
-const STYLES: Record<Impact, { label: string; className: string; style?: React.CSSProperties }> = {
-  critical: {
-    label: "Impact : Critique",
-    className: "text-[var(--color-bg)]",
-    style: { backgroundColor: "var(--color-accent)" },
-  },
-  high: {
-    label: "Impact : Élevé",
-    className: "border",
-    style: { borderColor: "var(--color-accent)", color: "var(--color-accent)" },
-  },
-  medium: {
-    label: "Impact : Standard",
-    className: "border",
-    style: { borderColor: "var(--color-border)", color: "var(--color-text-soft)" },
-  },
-};
+import { useT } from "../i18n/ui";
 
 export function ImpactBadge({ impact }: { impact: Impact }) {
+  const t = useT();
+
+  const STYLES: Record<Impact, { label: string; className: string; style?: React.CSSProperties }> = {
+    critical: {
+      label: t.impact.critical,
+      className: "text-[var(--color-bg)]",
+      style: { backgroundColor: "var(--color-accent)" },
+    },
+    high: {
+      label: t.impact.high,
+      className: "border",
+      style: { borderColor: "var(--color-accent)", color: "var(--color-accent)" },
+    },
+    medium: {
+      label: t.impact.medium,
+      className: "border",
+      style: { borderColor: "var(--color-border)", color: "var(--color-text-soft)" },
+    },
+  };
+
   const s = STYLES[impact];
   return (
     <span

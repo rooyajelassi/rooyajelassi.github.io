@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useT } from "../../i18n/ui";
 import { SIM_HOST, SIM_PORTS, type SimPort } from "../../lib/portreconData";
 
 const STATE_COLOR: Record<SimPort["state"], string> = {
@@ -7,13 +8,8 @@ const STATE_COLOR: Record<SimPort["state"], string> = {
   filtered: "var(--color-tag-amber)",
 };
 
-const STATE_LABEL: Record<SimPort["state"], string> = {
-  open: "ouvert",
-  closed: "fermé",
-  filtered: "filtré",
-};
-
 export function PortReconDemo() {
+  const t = useT();
   const [scanning, setScanning] = useState(false);
   const [revealed, setRevealed] = useState<SimPort[]>([]);
   const [run, setRun] = useState(0);
@@ -37,12 +33,13 @@ export function PortReconDemo() {
   return (
     <div className="mt-5 rounded-lg border p-5 sm:p-6" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-bg-raised)" }}>
       <p className="font-mono text-[0.68rem] font-semibold tracking-[0.14em] uppercase" style={{ color: "var(--color-accent)" }}>
-        Démo simulée &middot; hôte de test fixe &middot; aucun appel réseau réel
+        {t.portrecon.simulatedDemo}
       </p>
 
       <div className="mt-4 flex flex-wrap items-center gap-3">
         <span className="font-mono text-sm" style={{ color: "var(--color-text)" }}>
-          cible : <strong>{SIM_HOST}</strong>
+          {t.portrecon.targetLabel}
+          <strong>{SIM_HOST}</strong>
         </span>
         <button
           onClick={scan}
@@ -50,7 +47,7 @@ export function PortReconDemo() {
           className="rounded-md px-3 py-1.5 font-mono text-xs font-semibold tracking-wide uppercase disabled:opacity-50"
           style={{ backgroundColor: "var(--color-accent)", color: "#0a0a12" }}
         >
-          {scanning ? "Scan en cours…" : run > 0 ? "Scanner à nouveau" : "Lancer le scan"}
+          {scanning ? t.portrecon.scanning : run > 0 ? t.portrecon.scanAgain : t.portrecon.runScan}
         </button>
       </div>
 
@@ -61,10 +58,10 @@ export function PortReconDemo() {
         <table className="w-full min-w-[26rem] border-collapse">
           <thead>
             <tr style={{ opacity: 0.6 }}>
-              <th className="py-1 text-left font-normal">PORT</th>
-              <th className="py-1 text-left font-normal">SERVICE</th>
-              <th className="py-1 text-left font-normal">ÉTAT</th>
-              <th className="py-1 text-left font-normal">BANNIÈRE</th>
+              <th className="py-1 text-left font-normal">{t.portrecon.colPort}</th>
+              <th className="py-1 text-left font-normal">{t.portrecon.colService}</th>
+              <th className="py-1 text-left font-normal">{t.portrecon.colState}</th>
+              <th className="py-1 text-left font-normal">{t.portrecon.colBanner}</th>
             </tr>
           </thead>
           <tbody>
@@ -72,21 +69,17 @@ export function PortReconDemo() {
               <tr key={`${run}-${p.port}`}>
                 <td className="py-0.5 pr-3">{p.port}/tcp</td>
                 <td className="py-0.5 pr-3" style={{ opacity: 0.85 }}>{p.service}</td>
-                <td className="py-0.5 pr-3 font-semibold" style={{ color: STATE_COLOR[p.state] }}>{STATE_LABEL[p.state]}</td>
+                <td className="py-0.5 pr-3 font-semibold" style={{ color: STATE_COLOR[p.state] }}>{t.portrecon.state[p.state]}</td>
                 <td className="py-0.5" style={{ opacity: 0.7 }}>{p.banner ?? "—"}</td>
               </tr>
             ))}
           </tbody>
         </table>
-        {revealed.length === 0 && !scanning && <p style={{ opacity: 0.55 }}>cliquez sur « lancer le scan » pour commencer…</p>}
+        {revealed.length === 0 && !scanning && <p style={{ opacity: 0.55 }}>{t.portrecon.pressToStart}</p>}
       </div>
 
       <p className="mt-4 text-xs leading-relaxed" style={{ color: "var(--color-text-soft)" }}>
-        Le véritable PortRecon ouvre des sockets TCP connect contre une cible que vous êtes autorisé·e à tester
-        et classe les états à partir du résultat brut de la connexion. Faire cela contre des hôtes fournis par
-        les visiteurs depuis une page publique serait un abus et une responsabilité légale, donc ce panneau
-        rejoue une sortie réaliste contre un hôte fixe et fictif — la même forme de sortie CLI, zéro appel
-        réseau. Code source complet sur GitHub.
+        {t.portrecon.explainer}
       </p>
     </div>
   );
