@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 
 type Stage = "idle" | "encrypting" | "encrypted" | "decrypted";
 
-const STEPS = ["Recon", "Deploy", "Encrypt (AES-256)", "Wrap key (RSA-2048)", "Ransom note"];
+const STEPS = ["Reconnaissance", "Déploiement", "Chiffrement (AES-256)", "Encapsulation de clé (RSA-2048)", "Message de rançon"];
 
 function toHex(buf: ArrayBuffer, max = 64): string {
   const bytes = Array.from(new Uint8Array(buf));
@@ -11,7 +11,7 @@ function toHex(buf: ArrayBuffer, max = 64): string {
 }
 
 export function RansomwareDemo() {
-  const [plaintext, setPlaintext] = useState("These are the Q3 pentest findings — do not lose this file.");
+  const [plaintext, setPlaintext] = useState("Voici les résultats du pentest du T3 — ne perdez pas ce fichier.");
   const [stage, setStage] = useState<Stage>("idle");
   const [ciphertextHex, setCiphertextHex] = useState("");
   const [wrappedKeyHex, setWrappedKeyHex] = useState("");
@@ -70,7 +70,7 @@ export function RansomwareDemo() {
   return (
     <div className="mt-5 rounded-lg border p-5 sm:p-6" style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-bg-raised)" }}>
       <p className="font-mono text-[0.68rem] font-semibold tracking-[0.14em] uppercase" style={{ color: "var(--color-accent)" }}>
-        Live demo &middot; Web Crypto, in your browser only &middot; nothing leaves this tab
+        Démo en direct &middot; Web Crypto, dans votre navigateur uniquement &middot; rien ne quitte cet onglet
       </p>
 
       <ol className="mt-4 flex flex-wrap gap-x-1 gap-y-2 font-mono text-[0.65rem] tracking-wide uppercase">
@@ -92,12 +92,12 @@ export function RansomwareDemo() {
       <div className="mt-4 grid gap-4 md:grid-cols-2">
         <div>
           <label className="mb-1.5 block font-mono text-xs font-semibold tracking-wide uppercase" style={{ color: "var(--color-text-soft)" }}>
-            Sample file contents (yours — type anything)
+            Contenu de fichier d'exemple (le vôtre — tapez ce que vous voulez)
           </label>
           <textarea
             value={plaintext}
             onChange={(e) => setPlaintext(e.target.value)}
-            aria-label="Sample file contents to encrypt"
+            aria-label="Contenu de fichier d'exemple à chiffrer"
             rows={3}
             disabled={stage === "encrypted" || stage === "decrypted"}
             className="w-full resize-none border p-2.5 font-mono text-xs"
@@ -110,7 +110,7 @@ export function RansomwareDemo() {
               className="rounded-md px-3 py-2 font-mono text-xs font-semibold tracking-wide uppercase disabled:opacity-50"
               style={{ backgroundColor: "var(--color-accent)", color: "#0a0a12" }}
             >
-              {stage === "encrypting" ? "Encrypting…" : "Simulate attack"}
+              {stage === "encrypting" ? "Chiffrement…" : "Simuler l'attaque"}
             </button>
             {(stage === "encrypted" || stage === "decrypted") && (
               <button
@@ -118,7 +118,7 @@ export function RansomwareDemo() {
                 className="border-2 px-3 py-2 font-mono text-xs font-semibold tracking-wide uppercase"
                 style={{ borderColor: "var(--color-accent)", color: "var(--color-accent)" }}
               >
-                Recover with key
+                Récupérer avec la clé
               </button>
             )}
           </div>
@@ -128,18 +128,18 @@ export function RansomwareDemo() {
           className="rounded-md border p-3 font-mono text-[0.68rem] leading-relaxed break-all"
           style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-bg-sunken)", color: "var(--color-text)", minHeight: "8.5rem" }}
         >
-          {stage === "idle" && <p style={{ opacity: 0.55 }}>ciphertext will appear here…</p>}
-          {stage === "encrypting" && <p style={{ opacity: 0.7 }}>generating AES-256 + RSA-2048 keypair…</p>}
+          {stage === "idle" && <p style={{ opacity: 0.55 }}>le texte chiffré apparaîtra ici…</p>}
+          {stage === "encrypting" && <p style={{ opacity: 0.7 }}>génération de la paire de clés AES-256 + RSA-2048…</p>}
           {(stage === "encrypted" || stage === "decrypted") && (
             <>
-              <p style={{ color: "var(--color-tag-amber)" }}>YOUR FILES HAVE BEEN ENCRYPTED.</p>
-              <p className="mt-1 opacity-80">AES-256-GCM ciphertext:</p>
+              <p style={{ color: "var(--color-tag-amber)" }}>VOS FICHIERS ONT ÉTÉ CHIFFRÉS.</p>
+              <p className="mt-1 opacity-80">texte chiffré AES-256-GCM :</p>
               <p className="opacity-90">{ciphertextHex}</p>
-              <p className="mt-1.5 opacity-80">AES key, wrapped under RSA-2048-OAEP (attacker-held):</p>
+              <p className="mt-1.5 opacity-80">clé AES, encapsulée via RSA-2048-OAEP (détenue par l'attaquant) :</p>
               <p className="opacity-90">{wrappedKeyHex}</p>
               {stage === "decrypted" && (
                 <>
-                  <p className="mt-2 opacity-80">recovered plaintext:</p>
+                  <p className="mt-2 opacity-80">texte en clair récupéré :</p>
                   <p style={{ color: "var(--color-tag-green)" }}>{recovered}</p>
                 </>
               )}
@@ -149,10 +149,11 @@ export function RansomwareDemo() {
       </div>
 
       <p className="mt-4 text-xs leading-relaxed" style={{ color: "var(--color-text-soft)" }}>
-        The real project runs this full kill chain — including a Flask HTTPS C2 server — only inside an
-        air-gapped VirtualBox lab, TTPs mapped to MITRE ATT&amp;CK. This panel keeps both keys in your own
-        browser memory so you can see the whole round trip; a real attacker only ever gives you the lock, not
-        the key.
+        Le projet réel exécute cette chaîne d'attaque complète — y compris un serveur de commande et contrôle
+        Flask en HTTPS — uniquement dans un laboratoire VirtualBox isolé du réseau, avec des TTPs cartographiées
+        selon MITRE ATT&amp;CK. Ce panneau conserve les deux clés dans la mémoire de votre propre navigateur afin
+        que vous puissiez voir l'aller-retour complet ; un véritable attaquant ne vous donne jamais que le
+        verrou, jamais la clé.
       </p>
     </div>
   );

@@ -5,12 +5,12 @@ import { Container } from "./Container";
 import { TagPill } from "./TagPill";
 
 const FACTS: [string, string][] = [
-  ["role", "final-year it student"],
-  ["focus", "offensive security"],
-  ["location", profile.location.toLowerCase()],
-  ["ctf", "1st place"],
-  ["htb_cpts", "in progress"],
-  ["exhibits", `${projects.length} shipped`],
+  ["rôle", "étudiante dernière année"],
+  ["domaine", "sécurité offensive"],
+  ["lieu", profile.location.toLowerCase()],
+  ["ctf", "1ère place"],
+  ["htb_cpts", "en cours"],
+  ["dossiers", `${projects.length} livrés`],
 ];
 
 function WhoamiPanel() {
@@ -89,7 +89,7 @@ export function Hero() {
               className="inline-flex items-center gap-2 px-5 py-3 font-mono text-sm font-semibold tracking-[0.04em] transition-transform duration-150 hover:-translate-y-0.5"
               style={{ backgroundColor: "var(--color-accent)", color: "#0a0a12" }}
             >
-              ./view-exhibits
+              ./voir-dossiers
             </a>
             <a
               href={profile.cvHref}
@@ -98,7 +98,15 @@ export function Hero() {
               style={{ borderColor: "var(--color-border)", color: "var(--color-text)" }}
             >
               <Download size={15} strokeWidth={2.25} />
-              Download CV
+              Télécharger le CV
+            </a>
+            <a
+              href={profile.cvHrefEn}
+              download
+              className="inline-flex items-center gap-1.5 px-2 py-2.5 font-mono text-xs tracking-[0.04em] underline decoration-dashed underline-offset-4 transition-colors duration-150 hover:text-[var(--color-accent-bright)]"
+              style={{ color: "var(--color-text-soft)" }}
+            >
+              CV (English)
             </a>
           </motion.div>
         </div>

@@ -7,7 +7,7 @@ export function Attachments() {
   return (
     <section id="attachments" className="border-b py-16 sm:py-24" style={{ borderColor: "var(--color-border)" }}>
       <Container>
-        <SectionHeading title="attachments" lede="Verified scans and a record of capabilities on file." />
+        <SectionHeading title="pièces jointes" lede="Scans vérifiés et un relevé des compétences enregistrées." />
 
         <div className="grid gap-5 sm:grid-cols-2 md:grid-cols-3">
           {certifications.map((c) =>
@@ -34,7 +34,7 @@ export function Attachments() {
                 style={{ borderColor: "var(--color-border)" }}
               >
                 <p className="font-mono text-xs font-semibold tracking-[0.14em] uppercase" style={{ color: "var(--color-accent-bright)" }}>
-                  in progress
+                  en cours
                 </p>
                 <p className="mt-2 text-sm font-semibold" style={{ color: "var(--color-text)" }}>
                   {c.name}
@@ -49,7 +49,7 @@ export function Attachments() {
 
         <div className="mt-16">
           <h3 className="mb-5 font-mono text-xs font-semibold tracking-[0.16em] uppercase" style={{ color: "var(--color-text-soft)" }}>
-            capabilities on record
+            compétences enregistrées
           </h3>
           <dl className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
             {Object.entries(skills).map(([category, list]) => (

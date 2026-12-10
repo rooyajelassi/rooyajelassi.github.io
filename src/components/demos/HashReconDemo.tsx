@@ -67,22 +67,22 @@ export function HashReconDemo() {
       style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-bg-raised)" }}
     >
       <p className="font-mono text-[0.68rem] font-semibold tracking-[0.14em] uppercase" style={{ color: "var(--color-accent-bright)" }}>
-        Live demo &middot; runs entirely in your browser
+        Démo en direct &middot; s'exécute entièrement dans votre navigateur
       </p>
 
       <div className="mt-4 grid gap-6 lg:grid-cols-[1fr_auto_1fr]">
         {/* Step 1: hash something yourself */}
         <div>
           <p className="mb-2 font-mono text-xs font-semibold tracking-wide uppercase" style={{ color: "var(--color-text-soft)" }}>
-            1 &middot; Hash a word
+            1 &middot; Hacher un mot
           </p>
           <input
             value={ownWord}
             onChange={(e) => setOwnWord(e.target.value)}
-            aria-label="Word to hash"
+            aria-label="Mot à hacher"
             className="w-full border px-3 py-2 font-mono text-sm"
             style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-bg)", color: "var(--color-text)" }}
-            placeholder="type any word"
+            placeholder="tapez n'importe quel mot"
           />
           <div className="mt-2 flex gap-1.5">
             {(["MD5", "SHA-1", "SHA-256"] as HashAlgo[]).map((a) => (
@@ -109,7 +109,7 @@ export function HashReconDemo() {
             className="mt-2 w-full border-2 py-1.5 font-mono text-xs font-semibold tracking-wide uppercase transition-colors disabled:opacity-40"
             style={{ borderColor: "var(--color-accent)", color: "var(--color-accent)" }}
           >
-            Send to cracker &darr;
+            Envoyer au casseur &darr;
           </button>
         </div>
 
@@ -118,14 +118,14 @@ export function HashReconDemo() {
         {/* Step 2: identify + crack */}
         <div>
           <p className="mb-2 font-mono text-xs font-semibold tracking-wide uppercase" style={{ color: "var(--color-text-soft)" }}>
-            2 &middot; Identify &amp; crack
+            2 &middot; Identifier &amp; casser
           </p>
           <div className="flex gap-1.5">
             <input
               value={hashInput}
               onChange={(e) => setHashInput(e.target.value)}
-              aria-label="Hash to identify and crack"
-              placeholder="paste a hash, or try a sample below"
+              aria-label="Hachage à identifier et casser"
+              placeholder="collez un hachage, ou essayez un exemple ci-dessous"
               className="min-w-0 flex-1 border px-3 py-2 font-mono text-xs"
               style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-bg)", color: "var(--color-text)" }}
             />
@@ -134,7 +134,7 @@ export function HashReconDemo() {
               className="shrink-0 rounded-md px-3 py-2 font-mono text-xs font-semibold tracking-wide uppercase"
               style={{ backgroundColor: "var(--color-accent)", color: "#0a0a12" }}
             >
-              Run
+              Lancer
             </button>
           </div>
 
@@ -147,7 +147,7 @@ export function HashReconDemo() {
                   className="border px-2 py-1 font-mono text-[0.65rem] tracking-wide uppercase"
                   style={{ borderColor: "var(--color-border)", color: "var(--color-text-soft)" }}
                 >
-                  sample {p.algo}
+                  exemple {p.algo}
                 </button>
               ) : null,
             )}
@@ -157,26 +157,26 @@ export function HashReconDemo() {
             className="mt-3 min-h-[6.5rem] rounded-md border p-3 font-mono text-[0.72rem] leading-relaxed"
             style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-bg-sunken)", color: "var(--color-text)" }}
           >
-            {phase === "idle" && <p style={{ opacity: 0.55 }}>awaiting input…</p>}
-            {phase === "unknown" && <p>format not recognized (expected 32 / 40 / 64 hex chars)</p>}
+            {phase === "idle" && <p style={{ opacity: 0.55 }}>en attente de saisie…</p>}
+            {phase === "unknown" && <p>format non reconnu (32 / 40 / 64 caractères hexadécimaux attendus)</p>}
             {phase !== "idle" && phase !== "unknown" && (
               <>
-                <p>algorithm detected: {algo}</p>
-                <p style={{ opacity: 0.7 }}>target: {hashInput.slice(0, 28)}{hashInput.length > 28 ? "…" : ""}</p>
+                <p>algorithme détecté : {algo}</p>
+                <p style={{ opacity: 0.7 }}>cible : {hashInput.slice(0, 28)}{hashInput.length > 28 ? "…" : ""}</p>
                 {phase === "cracking" && (
                   <p className="mt-1.5">
-                    trying candidate #{tried}: <span style={{ color: "var(--color-tag-amber)" }}>{current}</span>
+                    essai du candidat n°{tried} : <span style={{ color: "var(--color-tag-amber)" }}>{current}</span>
                   </p>
                 )}
                 {phase === "cracked" && result && (
                   <p className="mt-1.5">
-                    ✓ match found after {result.attempts} attempts ({result.ms.toFixed(0)}ms) → plaintext ={" "}
+                    ✓ correspondance trouvée après {result.attempts} essais ({result.ms.toFixed(0)}ms) → texte en clair ={" "}
                     <strong style={{ color: "var(--color-tag-green)" }}>{result.plaintext}</strong>
                   </p>
                 )}
                 {phase === "exhausted" && result && (
                   <p className="mt-1.5">
-                    ✕ not in the {result.attempts}-word demo list — a real attack would try millions more
+                    ✕ absent de la liste de {result.attempts} mots de la démo — une véritable attaque en essaierait des millions de plus
                   </p>
                 )}
               </>
@@ -186,10 +186,10 @@ export function HashReconDemo() {
       </div>
 
       <p className="mt-4 text-xs leading-relaxed" style={{ color: "var(--color-text-soft)" }}>
-        This is why fast, unsalted hashes (MD5, SHA&#8209;1) are unsafe for passwords: identical input always
-        produces the identical digest, so an attacker just hashes a dictionary and compares. bcrypt and Argon2
-        defeat this by being deliberately slow and salted — HashRecon's real CLI reports that distinction instead
-        of attempting to crack them.
+        C'est pourquoi les hachages rapides et non salés (MD5, SHA&#8209;1) sont dangereux pour les mots de passe :
+        une même entrée produit toujours la même empreinte, il suffit donc à un attaquant de hacher un dictionnaire
+        et de comparer. bcrypt et Argon2 contrent cela en étant délibérément lents et salés — le véritable
+        outil en ligne de commande HashRecon signale cette distinction au lieu de tenter de les casser.
       </p>
     </div>
   );

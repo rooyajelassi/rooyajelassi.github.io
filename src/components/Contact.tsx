@@ -8,13 +8,13 @@ export function Contact() {
   return (
     <section id="contact" className="py-16 sm:py-24" style={{ backgroundColor: "var(--color-bg-raised)" }}>
       <Container>
-        <TagPill label="further engagement" />
+        <TagPill label="prise de contact" />
         <h2 className="mt-5 max-w-xl font-mono text-3xl font-bold tracking-tight sm:text-4xl" style={{ color: "var(--color-text)" }}>
-          Open to internships, research collaboration, and graduate programs in cybersecurity.
+          Ouverte aux stages, collaborations de recherche, et programmes de master en cybersécurité.
         </h2>
         <p className="mt-4 max-w-xl text-base leading-relaxed" style={{ color: "var(--color-text-soft)" }}>
-          The fastest way to reach {profile.name.split(" ")[0]} is email or LinkedIn. Source for every exhibit
-          above is on GitHub.
+          Le moyen le plus rapide de contacter {profile.name.split(" ")[0]} est l'e-mail ou LinkedIn. Le code
+          source de chaque dossier ci-dessus est sur GitHub.
         </p>
 
         <div className="mt-8 flex flex-wrap gap-3">
@@ -42,12 +42,12 @@ export function Contact() {
           <a href={profile.githubPrimary} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 font-mono text-sm" style={{ color: "var(--color-text)" }}>
             <GithubGlyph size={16} />
             {profile.githubPrimaryLabel}
-            <span className="text-[0.65rem] tracking-wide uppercase" style={{ color: "var(--color-text-soft)" }}>primary</span>
+            <span className="text-[0.65rem] tracking-wide uppercase" style={{ color: "var(--color-text-soft)" }}>principal</span>
           </a>
           <a href={profile.githubSecondary} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 font-mono text-sm" style={{ color: "var(--color-text-soft)" }}>
             <GithubGlyph size={16} />
             {profile.githubSecondaryLabel}
-            <span className="text-[0.65rem] tracking-wide uppercase">secondary</span>
+            <span className="text-[0.65rem] tracking-wide uppercase">secondaire</span>
           </a>
         </div>
       </Container>

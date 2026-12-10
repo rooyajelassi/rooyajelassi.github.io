@@ -43,21 +43,21 @@ export function History() {
     <section id="history" className="border-b py-16 sm:py-24" style={{ borderColor: "var(--color-border)" }}>
       <Container>
         <SectionHeading
-          title="history"
-          lede="Experience, education, and record of distinction."
+          title="parcours"
+          lede="Expérience, formation, et parcours de réussite."
         />
 
         <div className="grid gap-12 md:grid-cols-2">
           <div>
             <h3 className="mb-5 font-mono text-xs font-semibold tracking-[0.16em] uppercase" style={{ color: "var(--color-text-soft)" }}>
-              experience
+              expérience
             </h3>
             <TimelineBlock entries={experience} />
           </div>
 
           <div>
             <h3 className="mb-5 font-mono text-xs font-semibold tracking-[0.16em] uppercase" style={{ color: "var(--color-text-soft)" }}>
-              education
+              formation
             </h3>
             <TimelineBlock entries={education} />
           </div>
@@ -65,7 +65,7 @@ export function History() {
 
         <div className="mt-14">
           <h3 className="mb-5 font-mono text-xs font-semibold tracking-[0.16em] uppercase" style={{ color: "var(--color-text-soft)" }}>
-            citations &amp; leadership
+            distinctions &amp; leadership
           </h3>
           <ul className="divide-y" style={{ borderColor: "var(--color-border)" }}>
             {awards.map((a, i) => (

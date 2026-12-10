@@ -5,10 +5,10 @@ import { Seal } from "./Seal";
 import { useActiveSection } from "../lib/useActiveSection";
 
 const SECTIONS = [
-  { id: "summary", label: "summary", count: null as number | null },
-  { id: "history", label: "history", count: experience.length + education.length + awards.length },
-  { id: "exhibits", label: "exhibits", count: projects.length },
-  { id: "attachments", label: "attachments", count: certifications.length + Object.keys(skills).length },
+  { id: "summary", label: "résumé", count: null as number | null },
+  { id: "history", label: "parcours", count: experience.length + education.length + awards.length },
+  { id: "exhibits", label: "dossiers", count: projects.length },
+  { id: "attachments", label: "pièces jointes", count: certifications.length + Object.keys(skills).length },
   { id: "contact", label: "contact", count: null },
 ];
 
@@ -20,19 +20,19 @@ export function Sidebar() {
       className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r lg:flex"
       style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-bg-raised)" }}
     >
-      <a href="#summary" className="flex items-center gap-2.5 px-5 pt-6 pb-5" aria-label="Back to top">
+      <a href="#summary" className="flex items-center gap-2.5 px-5 pt-6 pb-5" aria-label="Retour en haut">
         <Seal size={30} />
         <div className="min-w-0">
           <p className="truncate text-sm font-semibold" style={{ color: "var(--color-text)" }}>
             rooyajelassi
           </p>
           <p className="text-[0.65rem] tracking-wide" style={{ color: "var(--color-text-soft)" }}>
-            security vault
+            coffre-fort sécurisé
           </p>
         </div>
       </a>
 
-      <nav aria-label="Section navigation" className="flex-1 overflow-y-auto px-3 py-2">
+      <nav aria-label="Navigation des sections" className="flex-1 overflow-y-auto px-3 py-2">
         {SECTIONS.map((s) => {
           const isActive = active === s.id;
           return (
@@ -68,7 +68,7 @@ export function Sidebar() {
           href={profile.githubPrimary}
           target="_blank"
           rel="noreferrer"
-          aria-label="Primary GitHub profile"
+          aria-label="Profil GitHub principal"
           className="rounded-md p-2 transition-colors hover:bg-[var(--color-accent-wash)]"
           style={{ color: "var(--color-text-soft)" }}
         >
@@ -78,7 +78,7 @@ export function Sidebar() {
           href={profile.linkedin}
           target="_blank"
           rel="noreferrer"
-          aria-label="LinkedIn profile"
+          aria-label="Profil LinkedIn"
           className="rounded-md p-2 transition-colors hover:bg-[var(--color-accent-wash)]"
           style={{ color: "var(--color-text-soft)" }}
         >
@@ -86,7 +86,7 @@ export function Sidebar() {
         </a>
         <a
           href={`mailto:${profile.email}`}
-          aria-label="Send email"
+          aria-label="Envoyer un e-mail"
           className="rounded-md p-2 transition-colors hover:bg-[var(--color-accent-wash)]"
           style={{ color: "var(--color-text-soft)" }}
         >

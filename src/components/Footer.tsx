@@ -7,7 +7,7 @@ export function Footer() {
       <Container className="flex flex-wrap items-center justify-between gap-2 font-mono text-[0.68rem] tracking-wide">
         <span>~/{profile.handle} &middot; EOF</span>
         <a href="#summary" className="transition-colors hover:text-[var(--color-accent-bright)]">
-          back to top ↑
+          retour en haut ↑
         </a>
       </Container>
     </footer>

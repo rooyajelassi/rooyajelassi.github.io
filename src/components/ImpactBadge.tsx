@@ -2,17 +2,17 @@ import type { Impact } from "../data/content";
 
 const STYLES: Record<Impact, { label: string; className: string; style?: React.CSSProperties }> = {
   critical: {
-    label: "Impact: Critical",
+    label: "Impact : Critique",
     className: "text-[var(--color-bg)]",
     style: { backgroundColor: "var(--color-accent)" },
   },
   high: {
-    label: "Impact: High",
+    label: "Impact : Élevé",
     className: "border",
     style: { borderColor: "var(--color-accent)", color: "var(--color-accent)" },
   },
   medium: {
-    label: "Impact: Standard",
+    label: "Impact : Standard",
     className: "border",
     style: { borderColor: "var(--color-border)", color: "var(--color-text-soft)" },
   },

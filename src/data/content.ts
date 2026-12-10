@@ -9,17 +9,18 @@ import aiesecImg from "../assets/certs/aiesec-certificate.webp";
 export const profile = {
   name: "Rooya Jelassi",
   handle: "rooyajelassi",
-  location: "Tunis, Tunisia",
+  location: "Tunis, Tunisie",
   email: "rooyajelassi3@gmail.com",
   linkedin: "https://www.linkedin.com/in/rooya-jelassi-49ab75295",
   githubPrimary: "https://github.com/rooyajelassi",
   githubPrimaryLabel: "github.com/rooyajelassi",
   githubSecondary: "https://github.com/Rooyajelassi6",
   githubSecondaryLabel: "github.com/Rooyajelassi6",
-  cvHref: "/Rooya-Jelassi-CV.pdf",
-  badges: ["offensive security", "ctf — 1st place", "htb cpts — in progress", "final-year it student"],
+  cvHref: "/Rooya-Jelassi-CV-FR.pdf",
+  cvHrefEn: "/Rooya-Jelassi-CV-EN.pdf",
+  badges: ["sécurité offensive", "ctf — 1ère place", "htb cpts — en cours", "étudiante en dernière année"],
   abstract:
-    "Final-year IT student with a hands-on focus on offensive security: 1st place in a national CTF, halfway through the Hack The Box CPTS path, and builder of red-team / blue-team tooling, including an AI-driven detection platform. Every project below ships with the real tool running — not just a description of it.",
+    "Étudiante en dernière année d'informatique, avec une approche concrète de la sécurité offensive : 1ère place à un CTF national, à mi-parcours du parcours CPTS de Hack The Box, et conceptrice d'outils red-team / blue-team, dont une plateforme de détection pilotée par IA. Chaque projet ci-dessous est accompagné de l'outil réel en fonctionnement — pas seulement d'une description.",
 };
 
 export type Entry = {
@@ -33,21 +34,21 @@ export type Entry = {
 export const experience: Entry[] = [
   {
     org: "Sagemcom",
-    role: "Mobile Application Developer Intern",
-    place: "Ezzahra, Tunisia",
-    period: "Aug 2026",
+    role: "Stagiaire Développeuse d'Applications Mobiles",
+    place: "Ezzahra, Tunisie",
+    period: "Août 2026",
     bullets: [
-      "Migrated an internal factory-floor tool from a shared-workstation web app to a React Native (Expo) mobile app, designing per-user authentication (Django REST Framework + JWT) for ~66 users to replace an unauthenticated shared login.",
-      "Shipped defense-in-depth controls: rotating/blacklisted refresh tokens, rate-limited login, OS-backed token storage (iOS Keychain / Android Keystore), enforced HTTPS. Received a written recommendation letter.",
+      "Migration d'un outil interne d'atelier d'une application web partagée vers une application mobile React Native (Expo), avec conception d'une authentification individuelle (Django REST Framework + JWT) pour ~66 utilisateurs, remplaçant une connexion partagée non authentifiée.",
+      "Mise en place de contrôles de défense en profondeur : jetons de rafraîchissement tournants/révocables, limitation du débit de connexion, stockage des jetons au niveau du système (iOS Keychain / Android Keystore), HTTPS imposé. A reçu une lettre de recommandation écrite.",
     ],
   },
   {
     org: "El Mazraa",
-    role: "IT Intern",
-    place: "Nabeul, Tunisia",
-    period: "Jul – Aug 2025",
+    role: "Stagiaire IT",
+    place: "Nabeul, Tunisie",
+    period: "Juil. – Août 2025",
     bullets: [
-      "Troubleshot network and hardware issues with the IT team, gaining hands-on experience with network configuration and device vulnerabilities.",
+      "Résolution de problèmes réseau et matériels avec l'équipe IT, acquérant une expérience pratique de la configuration réseau et des vulnérabilités des équipements.",
     ],
   },
 ];
@@ -55,20 +56,20 @@ export const experience: Entry[] = [
 export const education: Entry[] = [
   {
     org: "Tunis Business School",
-    role: "Bachelor in Business Administration — IT major, Business Analytics minor",
-    place: "Tunis, Tunisia",
-    period: "Sept 2023 – June 2027 (expected)",
+    role: "Licence en Administration des Affaires — spécialité Informatique, mineure en Analytique d'Affaires",
+    place: "Tunis, Tunisie",
+    period: "Sept. 2023 – Juin 2027 (prévu)",
     bullets: [
-      "Coursework: Algorithms & Programming, OOP, Database Design, Networking Fundamentals, Linux System Administration, Web Services, Information Assurance & Security, Artificial Intelligence.",
-      "In progress: Machine Learning, Cloud Computing. GPA (last 3 semesters): 3.04/4.0.",
-      "Final-year project (PFE): 6-month offensive-security internship starting Jan/Feb 2027, supervised by the Head of the IT Department.",
+      "Cours : Algorithmique & Programmation, Programmation Orientée Objet, Conception de Bases de Données, Fondamentaux des Réseaux, Administration Système Linux, Services Web, Assurance et Sécurité de l'Information, Intelligence Artificielle.",
+      "En cours : Apprentissage Automatique, Cloud Computing. Moyenne (3 derniers semestres) : 3,04/4.0.",
+      "Projet de fin d'études (PFE) : stage de 4 mois en sécurité offensive débutant en janvier/février 2027, encadré par le chef du département informatique.",
     ],
   },
   {
     org: "Lycée Pilote Bourguiba Tunis",
-    role: "Baccalauréat in Mathematics — Mention Très Bien (national competitive entry)",
-    place: "Tunis, Tunisia",
-    period: "June 2023",
+    role: "Baccalauréat, section Mathématiques — Mention Très Bien (concours national d'entrée)",
+    place: "Tunis, Tunisie",
+    period: "Juin 2023",
     bullets: [],
   },
 ];
@@ -95,92 +96,92 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: "haris",
-    exhibit: "EXHIBIT A",
-    name: "HARIS — AI Security Platform",
+    exhibit: "PIÈCE A",
+    name: "HARIS — Plateforme de Sécurité IA",
     impact: "critical",
     stack: ["FastAPI", "React", "Neo4j", "Docker"],
     summary:
-      "AI agent that simulates red-team attacks and learns to detect them, built to support SOC teams. 2nd place, AI × Cybersecurity track, CyberHorizon Hackathon.",
+      "Agent IA qui simule des attaques red-team et apprend à les détecter, conçu pour assister les équipes SOC. 2e place, catégorie IA × Cybersécurité, CyberHorizon Hackathon.",
     detail:
-      "Microservice architecture around a Neo4j graph database (vector index) that generates attacks, evaluates detections, and keeps auditable forensic traces — a team project built under hackathon time pressure.",
-    repoLabel: "View on GitHub",
+      "Architecture en microservices autour d'une base de données en graphe Neo4j (index vectoriel) qui génère des attaques, évalue les détections et conserve des traces forensiques auditables — un projet d'équipe réalisé sous la pression d'un hackathon.",
+    repoLabel: "Voir sur GitHub",
   },
   {
     id: "ransomware-sim",
-    exhibit: "EXHIBIT B",
-    name: "Ransomware Simulator",
+    exhibit: "PIÈCE B",
+    name: "Simulateur de Rançongiciel",
     impact: "critical",
     stack: ["Python", "Flask"],
     summary:
-      "Full ransomware kill-chain simulator: AES-256 hybrid encryption, RSA-2048-OAEP key wrapping, and a Flask HTTPS command-and-control server.",
+      "Simulateur complet de la chaîne d'attaque d'un rançongiciel : chiffrement hybride AES-256, encapsulation de clé RSA-2048-OAEP, et serveur de commande et contrôle Flask en HTTPS.",
     detail:
-      "TTPs mapped to MITRE ATT&CK; the real project runs only inside an air-gapped VirtualBox lab. The panel below is a safe, in-browser visualization of the same kill chain — it never leaves your tab.",
+      "TTPs cartographiées selon MITRE ATT&CK ; le projet réel ne s'exécute que dans un laboratoire VirtualBox isolé du réseau. Le panneau ci-dessous est une visualisation sûre, exécutée dans votre navigateur, de la même chaîne d'attaque — rien ne quitte cet onglet.",
     demo: "ransomware",
   },
   {
     id: "hashrecon",
-    exhibit: "EXHIBIT C",
+    exhibit: "PIÈCE C",
     name: "HashRecon",
     impact: "high",
     stack: ["Python", "rich", "bcrypt", "pytest"],
     summary:
-      "CLI tool that ranks a hash's likely algorithm by confidence and attempts a dictionary attack to recover its plaintext.",
+      "Outil en ligne de commande qui classe les algorithmes probables d'un hachage par niveau de confiance et tente une attaque par dictionnaire pour en retrouver le texte en clair.",
     detail:
-      "Identification covers 13+ digest formats (MD5 → SHA-3, BLAKE2, bcrypt) with reasoned confidence levels; cracking supports case-variant mutation, manual algorithm override, an interactive prompt mode, and constant-time digest comparison via hmac.compare_digest. When every identified candidate is unsupported (Argon2, scrypt, NTLM…), it says so instead of silently guessing. The panel below is a smaller, client-side illustration of the same idea — the real CLI's actual output is the screenshots beside it.",
+      "L'identification couvre plus de 13 formats de hachage (MD5 → SHA-3, BLAKE2, bcrypt) avec des niveaux de confiance justifiés ; le cassage prend en charge la variation de casse, le choix manuel de l'algorithme, un mode interactif, et une comparaison des empreintes en temps constant via hmac.compare_digest. Lorsqu'aucun candidat identifié n'est pris en charge (Argon2, scrypt, NTLM…), l'outil le signale au lieu de deviner. Le panneau ci-dessous est une illustration plus simple de la même idée, exécutée côté client — la sortie réelle de l'outil en ligne de commande est dans les captures d'écran à côté.",
     features: [
-      "Ranked identification with confidence + reasoning, not just a guess",
-      "Dictionary attack across MD5, SHA-1/2/3, BLAKE2, and bcrypt",
-      "Case-variant mutation, manual --algo override, interactive mode",
-      "Exit codes for scripting; attempt count + elapsed time reporting",
+      "Identification classée avec confiance et justification, pas une simple estimation",
+      "Attaque par dictionnaire sur MD5, SHA-1/2/3, BLAKE2 et bcrypt",
+      "Variation de casse, choix manuel de l'algorithme (--algo), mode interactif",
+      "Codes de sortie pour l'automatisation ; rapport du nombre d'essais et du temps écoulé",
     ],
     repoUrl: "https://github.com/rooyajelassi/hashrecon",
     repoLabel: "github.com/rooyajelassi/hashrecon",
     demo: "hashrecon",
     screenshots: [
-      { src: hashreconIdentify, caption: "hashrecon identify — ranked algorithm candidates" },
-      { src: hashreconCrack, caption: "hashrecon crack — real dictionary attack, 16 attempts" },
+      { src: hashreconIdentify, caption: "hashrecon identify — candidats d'algorithme classés" },
+      { src: hashreconCrack, caption: "hashrecon crack — véritable attaque par dictionnaire, 16 essais" },
     ],
   },
   {
     id: "portrecon",
-    exhibit: "EXHIBIT D",
+    exhibit: "PIÈCE D",
     name: "PortRecon",
     impact: "high",
     stack: ["Python", "asyncio", "pytest"],
     summary:
-      "Concurrent TCP connect scanner with banner grabbing, classifying every requested port as open, closed, filtered, unreachable, or error.",
+      "Scanner TCP connect concurrent avec récupération de bannières, classant chaque port demandé comme ouvert, fermé, filtré, injoignable ou en erreur.",
     detail:
-      "Built on real OS-level connection outcomes (ECONNREFUSED → closed, timeout → filtered) rather than guesswork, and is explicit that 'filtered' is an inference, not proof of a firewall. Supports port ranges, a full 1–65535 sweep, JSON export, and a banner-free fast mode. The screenshot beside this card is a real scan the tool ran against this machine's own localhost — not a mockup.",
+      "Fondé sur les véritables résultats de connexion au niveau du système d'exploitation (ECONNREFUSED → fermé, délai dépassé → filtré) plutôt que sur des suppositions, et précise explicitement que l'état « filtré » est une déduction, non une preuve de pare-feu. Prend en charge les plages de ports, un balayage complet de 1 à 65535, l'export JSON, et un mode rapide sans récupération de bannière. La capture d'écran à côté de cette fiche est un scan réel effectué par l'outil sur le localhost de cette machine — pas une maquette.",
     features: [
-      "5-state classification (open / closed / filtered / unreachable / error)",
-      "Concurrent connect scanning with configurable thread count + timeouts",
-      "Lightweight banner grabbing, JSON export, --only-open filtering",
-      "Full pytest suite covering parsing, classification, and sorting",
+      "Classification à 5 états (ouvert / fermé / filtré / injoignable / erreur)",
+      "Scan connect concurrent avec nombre de threads et délais configurables",
+      "Récupération légère de bannières, export JSON, filtrage --only-open",
+      "Suite de tests pytest complète couvrant l'analyse, la classification et le tri",
     ],
     repoUrl: "https://github.com/rooyajelassi/portrecon",
     repoLabel: "github.com/rooyajelassi/portrecon",
     demo: "portrecon",
-    screenshots: [{ src: portreconScan, caption: "portrecon 127.0.0.1 — a real scan of this machine" }],
+    screenshots: [{ src: portreconScan, caption: "portrecon 127.0.0.1 — un scan réel de cette machine" }],
   },
   {
     id: "myvet",
-    exhibit: "EXHIBIT E",
+    exhibit: "PIÈCE E",
     name: "MyVet",
     impact: "medium",
     stack: ["Flask", "flask-smorest", "JWT", "PyOTP", "React"],
     summary:
-      "API-first veterinary appointment platform for Tunisia: JWT auth, mandatory TOTP 2FA, role-based access, and a trilingual (EN/FR/AR) service catalog.",
+      "Plateforme de prise de rendez-vous vétérinaires pour la Tunisie, pensée API-first : authentification JWT, 2FA TOTP obligatoire, accès basé sur les rôles, et un catalogue de services trilingue (EN/FR/AR).",
     detail:
-      "Every user — owner, vet, or admin — goes through a password-then-TOTP login flow before receiving a JWT. The API is fully self-documenting via auto-generated Swagger/OpenAPI (flask-smorest), and includes geocoding-backed proximity search for nearby clinics. The screenshot is that real, live Swagger UI, generated by actually building and running the project's own Docker image.",
+      "Chaque utilisateur — propriétaire, vétérinaire ou administrateur — passe par une connexion en deux étapes (mot de passe puis TOTP) avant de recevoir un JWT. L'API est entièrement autodocumentée via Swagger/OpenAPI généré automatiquement (flask-smorest), et inclut une recherche de proximité géolocalisée pour trouver les cliniques proches. La capture d'écran montre cette interface Swagger réelle, obtenue en construisant et en exécutant l'image Docker du projet.",
     features: [
-      "Mandatory TOTP 2FA for every account, not just an optional toggle",
-      "Role-based access: pet owners, vets, and admins each get a distinct surface",
-      "Service names and search stored in English, French, and Arabic",
-      "Auto-generated OpenAPI 3.0 docs; geocoding endpoint for distance search",
+      "2FA TOTP obligatoire pour chaque compte, pas une simple option",
+      "Accès basé sur les rôles : propriétaires, vétérinaires et administrateurs ont chacun une interface distincte",
+      "Noms des services et recherche disponibles en anglais, français et arabe",
+      "Documentation OpenAPI 3.0 générée automatiquement ; point d'accès de géolocalisation pour la recherche par distance",
     ],
     repoUrl: "https://github.com/Rooyajelassi6/MyVet",
     repoLabel: "github.com/Rooyajelassi6/MyVet",
-    screenshots: [{ src: myvetSwagger, caption: "MyVet's live Swagger / OpenAPI docs" }],
+    screenshots: [{ src: myvetSwagger, caption: "Documentation Swagger / OpenAPI en direct de MyVet" }],
   },
 ];
 
@@ -192,33 +193,33 @@ export type Certification = {
 };
 
 export const certifications: Certification[] = [
-  { name: "Learn Hacking Using the Cloud From Scratch", issuer: "zSecurity", date: "Aug 2026", image: zsecurityImg },
+  { name: "Learn Hacking Using the Cloud From Scratch", issuer: "zSecurity", date: "Août 2026", image: zsecurityImg },
   { name: "Certificate of Membership — President", issuer: "Art Factory, Tunis Business School", date: "2024 – 2025", image: artFactoryImg },
-  { name: "Leadership Development Experience — Global Volunteer", issuer: "AIESEC", date: "Aug 2024", image: aiesecImg },
-  { name: "Penetration Testing (CPTS path)", issuer: "Hack The Box Academy", date: "In progress — halfway" },
+  { name: "Leadership Development Experience — Global Volunteer", issuer: "AIESEC", date: "Août 2024", image: aiesecImg },
+  { name: "Penetration Testing (CPTS path)", issuer: "Hack The Box Academy", date: "En cours — à mi-parcours" },
 ];
 
 export const awards = [
   {
     title: "CyberHorizon Hackathon — Hammamet",
-    detail: "1st place, CTF track · 2nd place, AI × Cybersecurity track",
-    date: "Apr 2026",
+    detail: "1ère place, catégorie CTF · 2e place, catégorie IA × Cybersécurité",
+    date: "Avr. 2026",
   },
   {
-    title: "President, Art Factory — Tunis Business School",
-    detail: "Led a 60-member club; organized \"TBS Got Talent,\" a flagship campus event.",
+    title: "Présidente, Art Factory — Tunis Business School",
+    detail: "A dirigé un club de 60 membres ; a organisé « TBS Got Talent », un événement phare du campus.",
     date: "2024 – 2025",
   },
   {
-    title: "Global Volunteer, AIESEC",
-    detail: "Taught English to youth in Istanbul as part of an international volunteer team.",
-    date: "Summer 2024",
+    title: "Volontaire International, AIESEC",
+    detail: "A enseigné l'anglais à des jeunes à Istanbul au sein d'une équipe de volontaires internationale.",
+    date: "Été 2024",
   },
 ];
 
 export const skills = {
-  "Offensive Security": ["Burp Suite", "gobuster", "Hydra", "Kali Linux", "Empire", "BeEF", "Hack The Box", "TryHackMe", "CTF"],
-  Programming: ["Python", "C", "Java", "Kotlin", "JavaScript", "SQL", "Shell"],
+  "Sécurité Offensive": ["Burp Suite", "gobuster", "Hydra", "Kali Linux", "Empire", "BeEF", "Hack The Box", "TryHackMe", "CTF"],
+  Programmation: ["Python", "C", "Java", "Kotlin", "JavaScript", "SQL", "Shell"],
   "Dev & Infra": ["FastAPI", "Flask", "Django REST Framework", "JWT", "React", "React Native", "Neo4j", "Docker", "nginx", "Git"],
-  Languages: ["English (fluent)", "French (fluent)", "Arabic (fluent)", "German (beginner)", "Korean (beginner)"],
+  Langues: ["Anglais (courant)", "Français (courant)", "Arabe (courant)", "Allemand (débutant)", "Coréen (débutant)"],
 };

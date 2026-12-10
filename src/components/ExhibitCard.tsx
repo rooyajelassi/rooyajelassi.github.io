@@ -113,7 +113,7 @@ export function ExhibitCard({ project }: { project: Project }) {
                 style={{ backgroundColor: "var(--color-accent)", color: "#0a0a12" }}
                 aria-expanded={open}
               >
-                {open ? "Hide live demo" : "Run live demo"}
+                {open ? "Masquer la démo" : "Lancer la démo"}
                 <ChevronDown size={14} strokeWidth={2.5} className={`transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
               </button>
             )}

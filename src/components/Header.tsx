@@ -3,10 +3,10 @@ import { Container } from "./Container";
 import { Seal } from "./Seal";
 
 const TABS = [
-  { id: "summary", label: "summary" },
-  { id: "history", label: "history" },
-  { id: "exhibits", label: "exhibits" },
-  { id: "attachments", label: "attachments" },
+  { id: "summary", label: "résumé" },
+  { id: "history", label: "parcours" },
+  { id: "exhibits", label: "dossiers" },
+  { id: "attachments", label: "pièces jointes" },
   { id: "contact", label: "contact" },
 ];
 
@@ -19,11 +19,11 @@ export function Header() {
       style={{ borderColor: "var(--color-border)", backgroundColor: "var(--color-bg)" }}
     >
       <Container className="flex items-center gap-4 py-2.5">
-        <a href="#summary" className="flex shrink-0 items-center gap-2" aria-label="Back to top">
+        <a href="#summary" className="flex shrink-0 items-center gap-2" aria-label="Retour en haut">
           <Seal size={24} />
         </a>
 
-        <nav aria-label="Section navigation" className="nav-fade flex min-w-0 flex-1 gap-1 overflow-x-auto">
+        <nav aria-label="Navigation des sections" className="nav-fade flex min-w-0 flex-1 gap-1 overflow-x-auto">
           {TABS.map((tab) => {
             const isActive = active === tab.id;
             return (
